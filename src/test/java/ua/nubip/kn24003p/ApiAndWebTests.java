@@ -38,6 +38,32 @@ class ApiAndWebTests {
             .andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("class Lab1")));
         mockMvc.perform(get("/api/source").param("path","/etc/passwd")).andExpect(status().isBadRequest());
     }
+    @Test void allLaboratorySourceFilesAreAvailable() throws Exception {
+        String[] paths={
+            "src/main/java/ua/nubip/kn24003p/lab1/Lab1.java",
+            "src/main/java/ua/nubip/kn24003p/lab2/Lab2.java",
+            "src/main/java/ua/nubip/kn24003p/lab3/Lab3.java",
+            "src/main/java/ua/nubip/kn24003p/lab4/Lab4For.java",
+            "src/main/java/ua/nubip/kn24003p/lab4/Lab4While.java",
+            "src/main/java/ua/nubip/kn24003p/lab5/model/Expression.java",
+            "src/main/java/ua/nubip/kn24003p/lab5/Lab5.java",
+            "src/main/java/ua/nubip/kn24003p/lab6/Vehicle.java",
+            "src/main/java/ua/nubip/kn24003p/lab6/Engine.java",
+            "src/main/java/ua/nubip/kn24003p/lab6/Car.java",
+            "src/main/java/ua/nubip/kn24003p/lab6/Lab6.java",
+            "src/main/java/ua/nubip/kn24003p/lab7/Vehicle.java",
+            "src/main/java/ua/nubip/kn24003p/lab7/Engine.java",
+            "src/main/java/ua/nubip/kn24003p/lab7/Car.java",
+            "src/main/java/ua/nubip/kn24003p/lab7/Drivable.java",
+            "src/main/java/ua/nubip/kn24003p/lab7/Serviceable.java",
+            "src/main/java/ua/nubip/kn24003p/lab7/Lab7.java"
+        };
+        for(String path:paths){
+            mockMvc.perform(get("/api/source").param("path",path))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("package ")));
+        }
+    }
     @Test void reportsAreAvailable() throws Exception {
         mockMvc.perform(get("/api/report").param("name","Lab1.md")).andExpect(status().isOk());
     }

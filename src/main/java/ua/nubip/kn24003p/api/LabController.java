@@ -198,14 +198,26 @@ public class LabController {
     public ResponseEntity<String> source(@RequestParam String path) throws IOException {
         if (!ALLOWED_SOURCES.contains(path)) return ResponseEntity.badRequest().body("Файл не входить до білої області дозволених джерел.");
         Path file = Path.of(path);
-        if (!Files.isRegularFile(file)) return ResponseEntity.notFound().build();
-        return ResponseEntity.ok(Files.readString(file, StandardCharsets.UTF_8));
+        if (Files.isRegularFile(file)) return ResponseEntity.ok(Files.readString(file, StandardCharsets.UTF_8));
+        try (java.io.InputStream input = getClass().getClassLoader().getResourceAsStream(path)) {
+            if (input != null) return ResponseEntity.ok(new String(input.readAllBytes(), StandardCharsets.UTF_8));
+        }
+        return ResponseEntity.notFound().build();
     }
 
     @GetMapping("/download-source")
     public ResponseEntity<Resource> downloadSource(@RequestParam String path) throws IOException {
         if (!ALLOWED_SOURCES.contains(path)) return ResponseEntity.badRequest().build();
-        byte[] bytes = Files.readAllBytes(Path.of(path));
+        byte[] bytes;
+        Path file = Path.of(path);
+        if (Files.isRegularFile(file)) {
+            bytes = Files.readAllBytes(file);
+        } else {
+            try (java.io.InputStream input = getClass().getClassLoader().getResourceAsStream(path)) {
+                if (input == null) return ResponseEntity.notFound().build();
+                bytes = input.readAllBytes();
+            }
+        }
         ByteArrayResource resource = new ByteArrayResource(bytes);
         return ResponseEntity.ok()
             .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment().filename(Path.of(path).getFileName().toString()).build().toString())
@@ -218,8 +230,15 @@ public class LabController {
     public ResponseEntity<Resource> report(@RequestParam(defaultValue = "Lab1.md") String name) throws IOException {
         if (!name.matches("(Lab[1-7]|Project|AllLabs)\\.md|AllLabs\\.docx")) return ResponseEntity.badRequest().build();
         Path file = Path.of("reports").resolve(name).normalize();
-        if (!Files.isRegularFile(file)) return ResponseEntity.notFound().build();
-        byte[] bytes = Files.readAllBytes(file);
+        byte[] bytes;
+        if (Files.isRegularFile(file)) {
+            bytes = Files.readAllBytes(file);
+        } else {
+            try (java.io.InputStream input = getClass().getClassLoader().getResourceAsStream("reports/" + name)) {
+                if (input == null) return ResponseEntity.notFound().build();
+                bytes = input.readAllBytes();
+            }
+        }
         MediaType type = name.endsWith(".docx")
             ? MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.wordprocessingml.document")
             : MediaType.TEXT_PLAIN;
