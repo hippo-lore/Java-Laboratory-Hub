@@ -15,3 +15,17 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;borde
 .code{position:relative}.code pre{margin:0;overflow:auto;background:#08070c;border:1px solid var(--line);border-radius:10px;padding:16px;color:#eee;font-family:Consolas,monospace}.code-actions{display:flex;gap:8px;margin-bottom:8px}
 .footer{border-top:1px solid var(--line);margin-top:40px}.footer .nav{flex-wrap:wrap}.page-title{margin-top:0}.muted{color:var(--muted)}.author-photo{width:220px;height:280px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.nav{overflow:auto}.brand{min-width:150px}.nav a{white-space:nowrap}}
+
+.full-condition{margin-top:16px;padding:14px;border-left:3px solid var(--purple);background:var(--card)}
+.source-card{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d0a12}
+.source-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--panel)}
+.source-header h3{margin:0 0 4px}.source-path{color:var(--muted);font-size:12px}
+.source-actions{display:flex;flex-wrap:wrap;gap:8px}
+.source-body{display:grid;grid-template-columns:auto 1fr;max-height:560px;overflow:auto;border-top:1px solid var(--line)}
+.source-body[hidden]{display:none}
+.line-numbers{display:flex;flex-direction:column;padding:12px 10px;text-align:right;color:#777084;background:#09070f;border-right:1px solid var(--line);user-select:none;font-family:Consolas,monospace;font-size:13px;line-height:1.55}
+.line-numbers span{height:20px}
+.source-body pre{margin:0;padding:12px 16px;overflow:visible;color:#f7f5fb;font-size:13px;line-height:1.55}
+.tok-comment{color:#8f9e87;font-style:italic}.tok-string{color:#d9a5ef}.tok-keyword{color:#b78cff;font-weight:700}.tok-literal{color:#78c7ff}.tok-number{color:#f6bd60}
+.code-explanation{margin-top:18px}
+@media(max-width:760px){.source-header{align-items:flex-start;flex-direction:column}.source-actions{width:100%}.source-actions .button{flex:1}}
