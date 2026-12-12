@@ -47,6 +47,18 @@ public class LabController {
         "src/main/java/ua/nubip/kn24003p/lab7/Drivable.java",
         "src/main/java/ua/nubip/kn24003p/lab7/Serviceable.java",
         "src/main/java/ua/nubip/kn24003p/lab7/Lab7.java"
+        ,
+        "src/main/java/ua/nubip/kn24003p/lab8/Vehicle.java",
+        "src/main/java/ua/nubip/kn24003p/lab8/VehicleCollection.java",
+        "src/main/java/ua/nubip/kn24003p/lab8/Lab8.java",
+        "src/main/java/ua/nubip/kn24003p/lab9/VehicleOperations.java",
+        "src/main/java/ua/nubip/kn24003p/lab9/Lab9.java",
+        "src/main/java/ua/nubip/kn24003p/lab10/VehicleFileService.java",
+        "src/main/java/ua/nubip/kn24003p/lab10/Lab10.java",
+        "src/main/java/ua/nubip/kn24003p/lab11/VehicleRepository.java",
+        "src/main/java/ua/nubip/kn24003p/lab11/VehicleService.java",
+        "src/main/java/ua/nubip/kn24003p/lab11/Lab11.java",
+        "src/main/java/ua/nubip/kn24003p/api/Module2Controller.java"
     );
 
     @PostMapping("/lab1")
@@ -228,7 +240,7 @@ public class LabController {
 
     @GetMapping("/report")
     public ResponseEntity<Resource> report(@RequestParam(defaultValue = "Lab1.md") String name) throws IOException {
-        if (!name.matches("(Lab[1-7]|Project|AllLabs)\\.md|AllLabs\\.docx")) return ResponseEntity.badRequest().build();
+        if (!name.matches("(Lab[1-7]|Lab8|Lab9|Lab10|Lab11|SR2|Module2|Project|AllLabs)\\.md|AllLabs\\.docx|Module2\\.docx")) return ResponseEntity.badRequest().build();
         Path file = Path.of("reports").resolve(name).normalize();
         byte[] bytes;
         if (Files.isRegularFile(file)) {

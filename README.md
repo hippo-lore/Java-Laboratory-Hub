@@ -72,3 +72,23 @@ docker build -t java-laboratory-hub .
 docker run -e PORT=8080 -p 8080:8080 java-laboratory-hub
 ```
 На Render використайте `Dockerfile` або `render.yaml`. Порт береться зі змінної `PORT`, типове значення `8080`.
+
+## Модуль 2
+Другий модуль знаходиться у пакетах `lab8`–`lab11` і на сторінках `/lab8.html`–`/lab11.html`.
+
+- ЛР8 — масив транспортних засобів, редагування, фільтрація і сортування.
+- ЛР9 — рядковий пошук, regex, мінімум і максимум швидкості.
+- ЛР10 — читання текстового `vehicles.txt`, сортування і власний бінарний `.dat` формат.
+- ЛР11 — Spring JDBC CRUD з H2; PostgreSQL-профіль доступний через `application-postgres.properties`.
+
+Основна H2-база знаходиться в пам'яті і може скидатися після перезапуску Render. Для PostgreSQL задайте змінні `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` і запустіть профіль `postgres`.
+
+Генерація звітів другого модуля:
+```bash
+mvn -q compile exec:java -Dexec.mainClass=ua.nubip.kn24003p.docs.Module2ReportGenerator
+```
+Генерація API-документації:
+```bash
+mvn javadoc:javadoc
+```
+Згенерована документація вбудована у JAR за адресою `/api-docs/index.html`.

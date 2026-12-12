@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS vehicles (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    brand VARCHAR(100) NOT NULL,
+    model VARCHAR(100) NOT NULL,
+    production_year INTEGER NOT NULL CHECK (production_year BETWEEN 1886 AND 2100),
+    max_speed INTEGER NOT NULL CHECK (max_speed BETWEEN 1 AND 1000)
+);
